@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+/* Native date pickers, selects and scrollbars follow the active theme */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  @apply font-body bg-surface-light text-ink-900 dark:bg-surface-dark dark:text-white;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Light mode: a dim, matte backdrop — no bright washes or glare */
+:where(html:not(.dark)) body {
+  background-color: #E9E2D0;
+  background-image:
+    radial-gradient(900px 520px at 4% -10%, rgba(34, 201, 144, 0.14), transparent 62%),
+    radial-gradient(700px 420px at 100% 0%, rgba(217, 164, 65, 0.10), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Custom scrollbar: thin, rounded, tinted with the brand green on hover.
+   The standard properties cover Firefox + current Chromium; the -webkit rules
+   cover older Safari/Chromium. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(107, 114, 128, 0.4) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 114, 128, 0.4);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(22, 168, 122, 0.7);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Dialog bodies: slimmer still, no scroll-chaining into the page behind, and
+   a little right padding so the bar never touches the text. */
+.modal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 168, 122, 0.45) transparent;
+  overscroll-behavior: contain;
+}
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(22, 168, 122, 0.45);
+  border: 0;
+  border-radius: 999px;
+}
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(22, 168, 122, 0.75);
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #16A87A;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@layer components {
+  /* Light mode cards get gentle depth + a hairline border. :where() keeps
+     specificity at zero so hover/elevated shadow utilities still win. */
+  :where(html:not(.dark)) .bg-surface-card {
+    border-color: rgba(92, 74, 36, 0.14);
+    box-shadow: 0 1px 2px rgba(92, 74, 36, 0.08), 0 6px 16px -10px rgba(92, 74, 36, 0.18);
+  }
+
+  /* Friendlier focus on text fields, both themes */
+  input:not([type='checkbox']):not([type='radio']):focus,
+  select:focus,
+  textarea:focus {
+    border-color: rgba(22, 168, 122, 0.6);
+    box-shadow: 0 0 0 3px rgba(34, 201, 144, 0.16);
+  }
+  input, select, textarea {
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Unlayered overrides — placed after Tailwind so they win on order.   */
+/* ------------------------------------------------------------------ */
+
+/* Light mode: no pure-white surfaces. Fields sit slightly darker than the
+   cards around them, which is much easier on the eyes. */
+:where(html:not(.dark)) .bg-white {
+  background-color: #ECE6D5;
+}
+
+/* Light mode: swap the cool blue-grey tints for warm ones so the page reads
+   cream + green instead of grey. */
+:where(html:not(.dark)) .bg-ink-500\/5,
+:where(html:not(.dark)) .hover\:bg-ink-500\/5:hover { background-color: rgba(120, 98, 50, 0.06); }
+:where(html:not(.dark)) .bg-ink-500\/8,
+:where(html:not(.dark)) .hover\:bg-ink-500\/8:hover { background-color: rgba(120, 98, 50, 0.09); }
+:where(html:not(.dark)) .bg-ink-500\/10,
+:where(html:not(.dark)) .hover\:bg-ink-500\/10:hover { background-color: rgba(120, 98, 50, 0.12); }
+:where(html:not(.dark)) .border-ink-500\/8,
+:where(html:not(.dark)) .border-ink-500\/10,
+:where(html:not(.dark)) .border-ink-500\/15 { border-color: rgba(92, 74, 36, 0.16); }
+:where(html:not(.dark)) .divide-ink-500\/8 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(92, 74, 36, 0.14); }
+
+/* Light mode: secondary text a touch darker so the dimmer surfaces stay readable */
+:where(html:not(.dark)) .text-ink-500 { color: #5C5748; }
+:where(html:not(.dark)) .placeholder\:text-ink-500::placeholder { color: #6B7280; }
+
+/* Dropdowns: one custom chevron, same height and padding as other fields,
+   so selects line up with text/date inputs sitting next to them. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.5rem;
+  padding-right: 2.25rem !important;
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 1rem 1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  cursor: pointer;
+}
+.dark select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A0A6B1' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+select:disabled { cursor: not-allowed; }
+
+input[type='date'],
+input[type='time'] {
+  height: 2.5rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+[role='dialog'] input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='date']):not([type='time']) {
+  min-height: 2.5rem;
+}
