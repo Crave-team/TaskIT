@@ -11,7 +11,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test:api": "node --test src/api/__tests__/services.test.mjs src/api/__tests__/full.test.mjs src/api/__tests__/google.test.mjs src/api/__tests__/emailcode.test.mjs src/api/__tests__/session-token.test.mjs src/api/__tests__/ui-state.test.mjs src/api/__tests__/livepoller.test.mjs src/api/__tests__/livestream.test.mjs src/api/__tests__/bulk-delete.test.mjs",
+    "test:api": "node --test src/api/__tests__/services.test.mjs src/api/__tests__/full.test.mjs src/api/__tests__/google.test.mjs src/api/__tests__/emailcode.test.mjs src/api/__tests__/session-token.test.mjs src/api/__tests__/ui-state.test.mjs src/api/__tests__/livepoller.test.mjs src/api/__tests__/livestream.test.mjs src/api/__tests__/bulk-delete.test.mjs src/api/__tests__/orgSplitRules.test.mjs",
     "build:server": "VITE_API_URL=/api vite build",
     "server": "node --env-file=server/.env server/src/index.js"
   },
